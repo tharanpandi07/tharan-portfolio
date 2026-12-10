@@ -1,0 +1,1062 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Montserrat:wght@400;500;600;700;800;900&family=Barlow+Condensed:wght@400;500;600;700;800;900&display=swap');
+
+/* =====================================
+   GLOBAL
+===================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  background: #050505;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #050505;
+  color: #fff;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* =====================================
+   CORNER DECORATIONS
+===================================== */
+
+.hero-corner {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.6;
+}
+
+.hero-corner-left {
+  top: -55px;
+  left: -55px;
+  border: 1px solid rgba(255, 110, 30, 0.7);
+  transform: rotate(45deg);
+}
+
+.hero-corner-right {
+  bottom: -55px;
+  right: -55px;
+  border: 1px solid rgba(255, 110, 30, 0.7);
+  transform: rotate(45deg);
+}
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.hero-content {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100svh;
+  z-index: 2;
+}
+
+/* =====================================
+   THARAN OUTLINE TYPOGRAPHY
+===================================== */
+
+.hero-name {
+  position: absolute;
+
+  top: 17%;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: 100%;
+  text-align: center;
+
+  font-family: "Cooper Hewitt";
+  font-size: clamp(150px, 19vw, 310px);
+  font-weight: 600;
+  letter-spacing: 4px;
+  line-height: 1;
+
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.95);
+
+  white-space: nowrap;
+  z-index: 2;
+  pointer-events: none;
+
+  text-shadow: 0 0 25px rgba(255, 0, 40, 0.12);
+}
+
+/* =====================================
+   CHARACTER
+===================================== */
+
+.character-container {
+  position: absolute;
+
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: min(48vw, 600px);
+  height: 86%;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* CHARACTER AURA */
+
+.character-aura {
+  position: absolute;
+
+  bottom: 5%;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: 75%;
+  height: 65%;
+
+  background: radial-gradient(
+    ellipse,
+    rgba(255, 80, 0, 0.28),
+    transparent 70%
+  );
+
+  filter: blur(45px);
+  z-index: -1;
+}
+
+/* CHARACTER IMAGE */
+
+.hero-character {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+  object-position: center bottom;
+
+  filter:
+    drop-shadow(0 0 15px rgba(255, 90, 10, 0.35))
+    drop-shadow(0 15px 30px rgba(0, 0, 0, 0.3));
+
+  animation: characterReveal 1.2s ease-out both;
+  user-select: none;
+}
+
+@keyframes characterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =====================================
+   INTRO SECTION
+===================================== */
+
+.hero-intro {
+  position: absolute;
+
+  top: 49%;
+  left: 9.3%;
+
+  transform: translateY(-50%);
+
+  z-index: 6;
+}
+
+/* GREETING */
+
+.hero-greeting {
+  font-size: clamp(22px, 2.5vw, 36px);
+  font-weight: 400;
+  font-style: italic;
+
+  color: #fff;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.hero-greeting span {
+  color: #ff6a1a;
+  font-weight: 900;
+  margin-right: 10px;
+}
+
+/* JAVA */
+
+.hero-tech {
+  font-family: 'Montserrat', sans-serif;
+
+  font-size: clamp(65px, 6vw, 90px);
+  font-weight: 900;
+  letter-spacing: -4px;
+  line-height: 1;
+
+  color: #fff;
+  text-shadow: 0 0 28px rgba(255, 90, 10, 0.45);
+}
+
+/* FULL STACK DEVELOPER */
+
+.hero-role {
+  font-family: 'Montserrat', sans-serif;
+
+  font-size: clamp(22px, 2.6vw, 38px);
+  font-weight: 900;
+
+  letter-spacing: -1px;
+  line-height: 1.2;
+
+  color: #fff;
+  margin-top: 12px;
+
+  white-space: nowrap;
+}
+
+/* =====================================
+   SOCIAL LINKS
+===================================== */
+
+.hero-socials {
+  position: absolute;
+
+  right: 3%;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+
+  z-index: 10;
+}
+
+.hero-socials a {
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  border: 1px solid rgba(255, 150, 80, 0.5);
+  border-radius: 50%;
+
+  color: #fff;
+  text-decoration: none;
+
+  font-size: 17px;
+  font-weight: 800;
+
+  background: rgba(20, 8, 2, 0.35);
+  backdrop-filter: blur(8px);
+
+  transition: all 0.35s ease;
+}
+
+.hero-socials a:hover {
+  background: #ff5a0a;
+  border-color: #ff5a0a;
+
+  transform: scale(1.12);
+  box-shadow: 0 0 25px rgba(255, 100, 10, 0.55);
+}
+
+/* =====================================
+   BOTTOM FOOTER
+===================================== */
+
+.hero-bottom {
+  position: absolute;
+
+  left: 6%;
+  right: 6%;
+  bottom: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  z-index: 10;
+
+  color: rgba(255, 255, 255, 0.8);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-bottom-line {
+  flex: 1;
+  height: 1px;
+
+  margin: 0 30px;
+
+  background: rgba(255, 255, 255, 0.35);
+}
+
+/* =====================================
+   TABLET RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+
+  .hero-name {
+    top: 22%;
+    font-size: 20vw;
+  }
+
+  .character-container {
+    width: 58vw;
+    height: 76%;
+  }
+
+  .hero-intro {
+    left: 5%;
+    top: 50%;
+  }
+
+  .hero-tech {
+    font-size: 65px;
+  }
+
+  .hero-role {
+    font-size: 25px;
+  }
+
+  .hero-socials {
+    right: 2%;
+  }
+
+  .hero-socials a {
+    width: 45px;
+    height: 45px;
+    font-size: 14px;
+  }
+}
+
+/* =====================================
+   MOBILE RESPONSIVE
+===================================== */
+
+@media (max-width: 600px) {
+
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  .hero-content {
+    min-height: 100svh;
+    height: 100svh;
+  }
+
+  /* Big Name */
+
+  .hero-name {
+    top: 22%;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    font-size: 19vw;
+    letter-spacing: 0;
+
+    -webkit-text-stroke: 1.3px #ffaa64;
+  }
+
+  /* Character - CENTER */
+
+  .character-container {
+    position: absolute;
+
+    left: 50%;
+    bottom: 0;
+
+    transform: translateX(-50%);
+
+    width: 100%;
+    height: 65%;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+
+    z-index: 4;
+  }
+
+  .character-aura {
+    width: 90%;
+    height: 60%;
+    bottom: 5%;
+  }
+
+  .hero-character {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+    object-position: center bottom;
+  }
+
+  /* Introduction */
+
+  .hero-intro {
+    position: absolute;
+
+    left: 7%;
+    top: auto;
+    bottom: 11%;
+
+    transform: none;
+    z-index: 7;
+  }
+
+  .hero-greeting {
+    font-size: 21px;
+    margin-bottom: 8px;
+  }
+
+  .hero-tech {
+    font-size: 50px;
+    letter-spacing: -3px;
+  }
+
+  .hero-role {
+    font-size: clamp(17px, 4.8vw, 23px);
+    margin-top: 8px;
+
+    white-space: normal;
+    max-width: 90%;
+  }
+
+  /* Social links */
+
+  .hero-socials {
+    top: 45%;
+    right: 4%;
+
+    gap: 10px;
+  }
+
+  .hero-socials a {
+    width: 35px;
+    height: 35px;
+
+    font-size: 11px;
+  }
+
+  /* Footer */
+
+  .hero-bottom {
+    left: 6%;
+    right: 6%;
+    bottom: 12px;
+
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .hero-bottom-line {
+    margin: 0 10px;
+  }
+
+  .hero-corner {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media (max-width: 380px) {
+
+  .hero-name {
+    font-size: 18vw;
+  }
+
+  .character-container {
+    width: 100%;
+    height: 60%;
+  }
+
+  .hero-intro {
+    bottom: 12%;
+  }
+
+  .hero-tech {
+    font-size: 43px;
+  }
+
+  .hero-role {
+    font-size: 16px;
+  }
+
+  .hero-socials a {
+    width: 31px;
+    height: 31px;
+  }
+
+  .hero-bottom {
+    font-size: 7px;
+  }
+}
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* =====================================
+   THARAN SPOTLIGHT EFFECT
+===================================== */
+
+.hero-name.fx-spotlight {
+  background: radial-gradient(
+    3.5ch 100% at 50% 50%,
+    #fff1c2 8%,
+    #ffb02e 28%,
+    rgba(255, 80, 10, 0.55) 55%,
+    rgba(180, 25, 0, 0.12) 80%,
+    transparent 100%
+  );
+
+  background-size: 300% 100%;
+  background-position: 100% 0;
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+
+  -webkit-text-stroke: 2px rgba(255, 170, 100, 0.85);
+
+  animation: tharanSpotlight 3.4s ease-in-out infinite alternate;
+
+  filter: drop-shadow(0 0 14px rgba(255, 90, 10, 0.35));
+}
+
+@keyframes tharanSpotlight {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* Hover spotlight speed */
+.hero-name.fx-spotlight:hover {
+  animation-duration: 1.5s;
+}
+
+/* INTRO BELOW THARAN NAME */
+
+.hero-intro {
+  position: absolute;
+  top: 56%;
+  left: 9.3%;
+  transform: none;
+  z-index: 6;
+  animation: introEnter 1s ease-out both;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) and (min-width: 601px) {
+  .hero-intro {
+    top: 48%;
+    left: 5%;
+    transform: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero-intro {
+    top: auto;
+    bottom: 11%;
+    left: 7%;
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-name.fx-spotlight {
+    -webkit-text-stroke: 1.3px #ffaa64;
+  }
+}
+
+/* referenced by .hero-intro */
+@keyframes introEnter {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =====================================================
+   THARAN: 3D GLOSSY EXTRUDED TITLE (neon-light style)
+   Same orange / red colours and the same moving spotlight,
+   new bold italic tech font + depth, gloss sheen, glow, sparkles.
+===================================================== */
+
+.hero-name.fx-spotlight {
+  background: none;
+  animation: none;
+  filter: none;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  font-family: "Orbitron", "Montserrat", sans-serif;
+  font-weight: 900;
+  font-size: clamp(64px, 15.2vw, 280px);
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.name-wrap {
+  position: relative;
+  display: inline-block;
+  transform: skewX(-12deg);
+  filter:
+    drop-shadow(0 0 14px rgba(255, 90, 10, 0.55))
+    drop-shadow(0 0 48px rgba(255, 60, 0, 0.38));
+}
+
+.name-extrude,
+.name-face,
+.name-sheen {
+  display: block;
+  white-space: nowrap;
+}
+
+.name-face,
+.name-sheen {
+  position: absolute;
+  inset: 0;
+}
+
+/* depth layer: dark red body + stacked shadows = 3D block */
+.name-extrude {
+  color: #2a0400;
+  -webkit-text-stroke: 2px #8a1c00;
+  text-shadow:
+    -0.55px 1px 0 rgb(142,26,0),
+    -1.10px 2px 0 rgb(134,24,0),
+    -1.65px 3px 0 rgb(126,23,0),
+    -2.20px 4px 0 rgb(118,21,0),
+    -2.75px 5px 0 rgb(110,19,0),
+    -3.30px 6px 0 rgb(103,18,0),
+    -3.85px 7px 0 rgb(95,16,0),
+    -4.40px 8px 0 rgb(87,15,0),
+    -4.95px 9px 0 rgb(79,13,0),
+    -5.50px 10px 0 rgb(71,11,0),
+    -6.05px 11px 0 rgb(64,10,0),
+    -6.60px 12px 0 rgb(56,8,0),
+    -7.15px 13px 0 rgb(48,6,0),
+    -7.70px 14px 0 rgb(40,5,0),
+    -8.25px 15px 0 rgb(32,3,0),
+    -8.80px 16px 0 rgb(25,2,0),
+    -10px 22px 30px rgba(255, 70, 0, 0.45);
+}
+
+/* front face: SAME orange spotlight animation + glassy tint */
+.name-face {
+  background:
+    radial-gradient(
+      3.5ch 100% at 50% 50%,
+      #fff1c2 8%,
+      #ffb02e 28%,
+      rgba(255, 80, 10, 0.6) 55%,
+      rgba(180, 25, 0, 0.14) 80%,
+      transparent 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(255, 150, 70, 0.42) 0%,
+      rgba(120, 15, 0, 0.3) 55%,
+      rgba(255, 90, 10, 0.28) 100%
+    );
+  background-size: 300% 100%, 100% 100%;
+  background-position: 100% 0, 0 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 2px #ffcf9e;
+  animation: tharanSpotlight 3.4s ease-in-out infinite alternate;
+}
+
+/* glossy white highlight sweeping across the letters */
+.name-sheen {
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  mix-blend-mode: screen;
+  animation: tharanSheen 4.6s ease-in-out infinite;
+}
+
+@keyframes tharanSpotlight {
+  0%   { background-position: 100% 0, 0 0; }
+  100% { background-position: 0% 0, 0 0; }
+}
+
+@keyframes tharanSheen {
+  0%, 15%  { background-position: 130% 0; }
+  60%, 100% { background-position: -30% 0; }
+}
+
+/* lens-flare sparkles */
+.spark {
+  position: absolute;
+  width: clamp(26px, 3.2vw, 56px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) skewX(12deg);
+  background: radial-gradient(
+    circle,
+    #fff 0 10%,
+    rgba(255, 200, 120, 0.85) 16%,
+    transparent 46%
+  );
+  pointer-events: none;
+  animation: tharanTwinkle 2.8s ease-in-out infinite;
+}
+
+.spark::before,
+.spark::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+}
+
+.spark::before { width: 260%; height: 2px; }
+
+.spark::after {
+  width: 2px;
+  height: 260%;
+  background: linear-gradient(180deg, transparent, #fff, transparent);
+}
+
+.spark-1 { left: 30%; top: 40%; animation-delay: 0s; }
+.spark-2 { left: 80%; top: 14%; animation-delay: 0.9s; }
+.spark-3 { left: 58%; top: 84%; animation-delay: 1.8s; }
+
+@keyframes tharanTwinkle {
+  0%, 100% { opacity: 0; scale: 0.3; }
+  50%      { opacity: 1; scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name-face, .name-sheen, .spark { animation: none; }
+}
+
+
+/* =====================================================
+   HOME THEME: same orange / gold / red as the THARAN title
+   + neat typography, real icons, and the mobile layout fix
+===================================================== */
+
+/* ---------- Intro text ---------- */
+
+.hero-greeting {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 500;
+  font-style: italic;
+  color: #fff3e4;
+  letter-spacing: 0.02em;
+}
+
+.hero-greeting span {
+  display: inline-block;
+  font-style: italic;
+  font-weight: 900;
+  background: linear-gradient(135deg, #ffb02e, #ff4a0a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(255, 90, 10, 0.6));
+}
+
+/* JAVA: same font + fire gradient + depth as THARAN */
+.hero-tech {
+  display: inline-block;
+  font-family: "Orbitron", "Montserrat", sans-serif;
+  font-size: clamp(52px, 5.4vw, 84px);
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1;
+
+  background: linear-gradient(180deg, #fff4cf 0%, #ffb02e 45%, #ff5a0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 225, 175, 0.55);
+  text-shadow: none;
+
+  transform: skewX(-12deg);
+  transform-origin: left bottom;
+
+  filter:
+    drop-shadow(-2px 3px 0 #8a1c00)
+    drop-shadow(-4px 6px 0 #3a0600)
+    drop-shadow(0 0 16px rgba(255, 90, 10, 0.55));
+}
+
+/* FULL STACK DEVELOPER */
+.hero-role {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: "Montserrat", sans-serif;
+  font-size: clamp(15px, 1.5vw, 23px);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  color: #ffe9d2;
+  margin-top: 16px;
+  text-shadow: 0 0 18px rgba(255, 90, 10, 0.4);
+}
+
+.hero-role::before {
+  content: "";
+  flex: none;
+  width: clamp(26px, 3vw, 46px);
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff6a1a, #ffb02e);
+  box-shadow: 0 0 12px rgba(255, 106, 26, 0.7);
+}
+
+/* ---------- Social icons ---------- */
+
+.hero-socials a {
+  color: #ffe2c2;
+  border: 1px solid rgba(255, 150, 80, 0.55);
+  background: radial-gradient(
+    circle at 30% 25%,
+    rgba(255, 120, 40, 0.25),
+    rgba(20, 6, 0, 0.6)
+  );
+  box-shadow:
+    0 0 14px rgba(255, 90, 10, 0.2),
+    inset 0 0 12px rgba(255, 90, 10, 0.12);
+}
+
+.hero-socials a svg {
+  width: 42%;
+  height: 42%;
+  display: block;
+  pointer-events: none;
+}
+
+.hero-socials a:hover {
+  color: #fff;
+  background: linear-gradient(135deg, #ff9a2e, #e0360a);
+  border-color: #ffb06a;
+  box-shadow: 0 0 26px rgba(255, 100, 10, 0.65);
+}
+
+/* ---------- Bottom strip ---------- */
+
+.hero-bottom {
+  color: rgba(255, 214, 176, 0.85);
+}
+
+.hero-bottom-line {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 140, 60, 0.55),
+    transparent
+  );
+}
+
+.hero-corner {
+  border-color: rgba(255, 140, 50, 0.75);
+}
+
+.hero-scrim {
+  display: none;
+}
+
+/* =====================================================
+   MOBILE: no blank gap, character fills the screen,
+   name sits right above the head, intro + icons tidy
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .hero {
+    /* character width fits the screen height too, so short phones work */
+    --cw: min(128vw, calc((100svh - 96px) * 0.775));
+    --ch: calc(var(--cw) * 1.29);
+  }
+
+  /* character: big, centred, bottom aligned */
+  .character-container {
+    width: var(--cw);
+    max-width: none;
+    height: var(--ch);
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+  }
+
+  .hero-character {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* name hugs the top of the head (head overlaps it like on desktop) */
+  .hero-name.fx-spotlight {
+    top: auto;
+    bottom: calc(var(--ch) * 0.9 - 3vw);
+    font-size: 17vw;
+  }
+
+  /* dark shade at the bottom so the text stays readable */
+  .hero-scrim {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 42%;
+    z-index: 5;
+    pointer-events: none;
+    background: linear-gradient(
+      to top,
+      rgba(8, 1, 0, 0.88) 0%,
+      rgba(8, 1, 0, 0.5) 45%,
+      transparent 100%
+    );
+  }
+
+  /* intro: bottom-left, tidy */
+  .hero-intro {
+    left: 6%;
+    right: 18%;
+    top: auto;
+    bottom: 8.5%;
+    transform: none;
+    z-index: 7;
+  }
+
+  .hero-greeting {
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
+
+  .hero-tech {
+    font-size: 46px;
+  }
+
+  .hero-role {
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    gap: 10px;
+    margin-top: 12px;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .hero-role::before {
+    width: 22px;
+  }
+
+  /* icons: neat vertical column, right side, above the footer */
+  .hero-socials {
+    top: auto;
+    bottom: 10%;
+    right: 4%;
+    transform: none;
+    gap: 10px;
+    z-index: 10;
+  }
+
+  .hero-socials a {
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-bottom {
+    z-index: 10;
+  }
+}
+
+@media (max-width: 380px) {
+
+  .hero-tech {
+    font-size: 40px;
+  }
+
+  .hero-role {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+  }
+
+  .hero-socials a {
+    width: 36px;
+    height: 36px;
+  }
+}

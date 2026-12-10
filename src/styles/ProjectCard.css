@@ -1,0 +1,2 @@
+/* Card styles live in Projects.css (shared grid layout); this file reserved for card-only overrides */
+.pc:focus-visible{outline:2px solid var(--orange)}

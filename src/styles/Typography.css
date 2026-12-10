@@ -1,0 +1,166 @@
+/* =====================================================
+   SITE-WIDE TYPOGRAPHY + THEME (matches the THARAN title)
+   Headings: Orbitron bold italic + fire gradient accents
+   Body: Montserrat
+   Loaded last (see main.jsx) so it wins over section CSS.
+===================================================== */
+
+:root {
+  --fire-1: #fff4cf;
+  --fire-2: #ffb02e;
+  --fire-3: #ff6a1a;
+  --fire-4: #e0360a;
+  --font-display: "Orbitron", "Montserrat", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+}
+
+/* ---------- body font everywhere ---------- */
+.about-section,
+.skills-section,
+.project-showcase,
+.education-section,
+.achievements-section,
+.contact-section,
+.portfolio-footer {
+  font-family: var(--font-body);
+}
+
+/* ---------- main section titles ---------- */
+.about-title,
+.skills-heading h2,
+.project-heading h2,
+.education-header h2,
+.achievements-header h2,
+.contact-header h2 {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.01em;
+  line-height: 1.12;
+  color: #fff;
+  text-shadow: 0 0 22px rgba(255, 90, 10, 0.25);
+}
+
+.about-title { font-size: clamp(26px, 3.2vw, 46px); }
+.skills-heading h2 { font-size: clamp(2.1rem, 5.2vw, 4.4rem); }
+.project-heading h2 { font-size: clamp(32px, 5vw, 62px); }
+.education-header h2,
+.achievements-header h2,
+.contact-header h2 { font-size: clamp(26px, 4vw, 54px); }
+
+/* ---------- accent words: fire gradient + glow ---------- */
+.about-title span,
+.skills-heading h2 span,
+.project-heading h2 em,
+.education-header h2 span,
+.achievements-header h2 span,
+.contact-header h2 span,
+.contact-info h3 span,
+.skills-focus h3 em {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 900;
+  background: linear-gradient(180deg, var(--fire-1) 0%, var(--fire-2) 42%, var(--fire-3) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  filter:
+    drop-shadow(-1px 2px 0 #8a1c00)
+    drop-shadow(0 0 14px rgba(255, 90, 10, 0.5));
+}
+
+/* ---------- small eyebrow labels ---------- */
+.about-eyebrow,
+.skills-eyebrow,
+.project-eyebrow,
+.education-tag,
+.achievements-label,
+.contact-label,
+.contact-small-title,
+.about-character-label,
+.footer-contact h3,
+.portfolio-footer h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+}
+
+.about-eyebrow,
+.skills-eyebrow,
+.project-eyebrow,
+.education-tag,
+.achievements-label,
+.contact-label {
+  color: #ff8a3d;
+}
+
+/* ---------- card / sub titles ---------- */
+.about-profile-info h3,
+.about-highlight h3,
+.skill-card h3,
+.skills-focus h3,
+.project-card-info h3,
+.education-left h3,
+.education-left h4,
+.achievement-card-content h3,
+.contact-info h3,
+.contact-form-top h3,
+.contact-success h3 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+.about-profile-info h3 { font-size: clamp(20px, 1.8vw, 26px); }
+.about-highlight h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.skill-card h3 { font-size: clamp(17px, 1.5vw, 21px); }
+.skills-focus h3 { font-size: clamp(1.6rem, 3vw, 2.6rem); letter-spacing: 0; }
+.project-card-info h3 { font-size: 13px; }
+.education-left h3 { font-size: clamp(32px, 4.4vw, 56px); letter-spacing: 0; }
+.education-left h4 { font-size: clamp(15px, 1.9vw, 22px); }
+.achievement-card-content h3 { font-size: clamp(17px, 2vw, 25px); }
+.contact-info h3 { font-size: clamp(26px, 3.4vw, 44px); letter-spacing: 0; line-height: 1.15; }
+.contact-form-top h3 { font-size: clamp(18px, 1.8vw, 22px); }
+.contact-success h3 { font-size: 24px; }
+
+/* footer column headings */
+.portfolio-footer h3 {
+  color: #ff8a3d;
+}
+
+/* ---------- big faint watermark words ---------- */
+.education-bg-text,
+.contact-bg-text,
+.achievements-bg-text {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0;
+}
+
+.education-bg-text,
+.contact-bg-text { font-size: clamp(60px, 11vw, 180px); }
+.achievements-bg-text { font-size: clamp(50px, 8vw, 140px); }
+
+/* ---------- phones ---------- */
+@media (max-width: 600px) {
+  .about-title { font-size: clamp(22px, 6.6vw, 32px); }
+  .skills-heading h2 { font-size: clamp(1.8rem, 9vw, 2.6rem); }
+  .project-heading h2 { font-size: clamp(26px, 8.5vw, 38px); }
+  .education-header h2,
+  .achievements-header h2,
+  .contact-header h2 { font-size: clamp(20px, 6.4vw, 30px); }
+  .education-left h3 { font-size: clamp(28px, 9vw, 40px); }
+  .contact-info h3 { font-size: clamp(24px, 7.6vw, 32px); }
+  .education-bg-text,
+  .contact-bg-text { font-size: 18vw; }
+  .achievements-bg-text { font-size: 12vw; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; }
+}

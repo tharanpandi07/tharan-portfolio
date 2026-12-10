@@ -1,0 +1,5 @@
+:root{--red:#8b0000;--crim:#dc143c;--glow:#ff1e1e;--orange:#ff8a3d;--purple:#74164f}
+*{box-sizing:border-box;margin:0;padding:0}html,body{overflow-x:hidden;background:#050505;color:#fff;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+#root{min-height:100vh;display:flex;flex-direction:column}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}

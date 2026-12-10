@@ -1,0 +1,2 @@
+.pt{position:relative;flex:1;display:flex;flex-direction:column}
+.pt-wipe{display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:60;pointer-events:none;background:linear-gradient(90deg,#000,var(--red) 60%,var(--glow))}

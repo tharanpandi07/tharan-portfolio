@@ -1,0 +1,247 @@
+
+/* NAVBAR */
+
+.navbar {
+  position: fixed;
+  top: clamp(14px, 2vw, 32px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(92%, 1400px);
+  height: clamp(68px, 6vw, 92px);
+  padding: 0 clamp(24px, 3vw, 46px);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  z-index: 1000;
+  font-family: "Montserrat", sans-serif;
+
+  /* dark glass pill, the embers glow through it */
+  background: linear-gradient(
+    90deg,
+    rgba(18, 4, 0, 0.35),
+    rgba(40, 8, 0, 0.5)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 60px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.35),
+    inset 0 1px rgba(255, 255, 255, 0.04);
+
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.navbar:hover {
+  border-color: rgba(255, 110, 30, 0.28);
+}
+
+/* LOGO */
+
+.nav-logo {
+  color: #fff;
+  text-decoration: none;
+  font-family: "Orbitron", "Montserrat", sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 1.5px;
+  display: none;
+  text-shadow: 0 0 14px rgba(255, 100, 20, 0.45);
+}
+
+.nav-logo span {
+  color: #ff6a1a;
+}
+
+/* NAV LINKS */
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: clamp(22px, 2.8vw, 44px);
+  margin-left: auto;
+}
+
+.nav-links a {
+  position: relative;
+  color: #fff;
+  text-decoration: none;
+  font-size: clamp(13px, 1.1vw, 17px);
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  transition: 0.3s ease;
+}
+
+/* UNDERLINE EFFECT */
+
+.nav-links a:not(.resume-btn)::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 2px;
+  border-radius: 10px;
+  background: #ff6a1a;
+  box-shadow: 0 0 12px #ff6a1a;
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: #ff9a55;
+  text-shadow: 0 0 12px rgba(255, 90, 10, 0.5);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+/* RESUME BUTTON */
+
+.nav-links .resume-btn {
+  border: 1px solid #ff6a1a;
+  padding: clamp(10px, 0.9vw, 14px) clamp(20px, 1.9vw, 30px);
+  border-radius: 40px;
+  color: white;
+  background: rgba(60, 12, 0, 0.85);
+  box-shadow: 0 0 12px rgba(255, 106, 26, 0.22);
+  transition: 0.3s ease;
+}
+
+.nav-links .resume-btn:hover {
+  color: white;
+  background: linear-gradient(110deg, #ff8a1f, #e0360a);
+  border-color: #ffb06a;
+  box-shadow: 0 0 25px rgba(255, 100, 10, 0.55);
+  transform: translateY(-2px);
+}
+
+/* MENU BUTTON */
+
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 28px;
+  line-height: 0;
+  padding: 6px;
+  cursor: pointer;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .navbar {
+    width: 94%;
+    height: 68px;
+    padding: 0 22px;
+  }
+
+  .nav-logo {
+    display: block;
+  }
+
+  .nav-links {
+    gap: 17px;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+  }
+
+  .nav-links .resume-btn {
+    padding: 9px 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .navbar {
+    top: 12px;
+    width: 92%;
+    height: 62px;
+    padding: 0 18px;
+    border-radius: 35px;
+  }
+
+  .nav-logo {
+    display: block;
+    font-size: 22px;
+  }
+
+  .menu-toggle {
+    display: block;
+    font-size: 27px;
+    transition: 0.3s;
+  }
+
+  .menu-toggle:hover {
+    color: #ff9a55;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    padding: 30px 20px;
+
+    background: rgba(25, 6, 0, 0.96);
+    border: 1px solid rgba(255, 120, 40, 0.28);
+    border-radius: 22px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-links.active {
+    display: flex;
+    animation: navOpen 0.3s ease;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .nav-links .resume-btn {
+    padding: 11px 25px;
+  }
+}
+
+@keyframes navOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar *,
+  .navbar {
+    transition: none !important;
+    animation: none !important;
+  }
+}

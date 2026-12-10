@@ -1,0 +1,24 @@
+/* Ember background. Never captures clicks or affects layout. */
+
+.portfolio-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -3;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  /* shown while loading, or if WebGL is unavailable */
+  background:
+    radial-gradient(120% 60% at 50% 112%, rgba(110, 18, 4, 0.55), transparent 70%),
+    #050505;
+}
+
+/* Whole-page mode: <PortfolioBackground fixed /> */
+.portfolio-bg--fixed {
+  position: fixed;
+  z-index: -1;
+}
+
+.portfolio-bg canvas {
+  display: block;
+}

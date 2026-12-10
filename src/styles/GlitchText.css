@@ -1,0 +1,16 @@
+.gt{position:relative;display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(3.2rem,15.5vw,15rem);line-height:1;letter-spacing:.02em;transform:skewX(-8deg);white-space:nowrap;--mx:50%;--my:50%;user-select:none}
+.gt-layer{display:block;white-space:nowrap}.gt-layer:not(.gt-main){position:absolute;inset:0;pointer-events:none}
+.gt-l{display:inline-block}
+.gt-main{color:transparent;-webkit-text-stroke:clamp(2px,.35vw,5px) #fff;animation:flick 6s infinite steps(1)}
+.gt-glow{color:transparent;-webkit-text-stroke:2px rgba(255,122,30,.9);filter:blur(10px);opacity:.55}
+.gt-sweep{color:transparent;-webkit-text-stroke:clamp(2px,.35vw,5px) #fff;background:linear-gradient(100deg,transparent 40%,#fff 50%,transparent 60%) 0/250% 100%,radial-gradient(circle at var(--mx) var(--my),rgba(255,255,255,.9),transparent 22%);-webkit-background-clip:text;background-clip:text;animation:sweep 4.5s 1.2s infinite linear;filter:drop-shadow(0 0 8px #fff)}
+.gt-sweep .gt-l{-webkit-text-fill-color:transparent}
+.gt-r,.gt-b{color:transparent;opacity:0;mix-blend-mode:screen}
+.gt-r{-webkit-text-stroke:2px #ff812a}.gt-b{-webkit-text-stroke:2px #19e6ff}
+.gt.burst .gt-r{opacity:.9;animation:gR .25s steps(2) infinite}.gt.burst .gt-b{opacity:.9;animation:gB .25s steps(2) infinite}
+.gt.burst .gt-main{clip-path:inset(0 0 0 0);animation:slice .25s steps(3) infinite}
+@keyframes sweep{from{background-position:130% 0,0 0}to{background-position:-130% 0,0 0}}
+@keyframes flick{0%,92%,96%,100%{opacity:1}94%{opacity:.78}98%{opacity:.9}}
+@keyframes gR{0%{transform:translate(-6px,2px)}50%{transform:translate(5px,-2px)}100%{transform:translate(-3px,0)}}
+@keyframes gB{0%{transform:translate(6px,-2px)}50%{transform:translate(-5px,2px)}100%{transform:translate(3px,0)}}
+@keyframes slice{0%{clip-path:inset(10% 0 60% 0)}50%{clip-path:inset(55% 0 10% 0)}100%{clip-path:inset(0)}}

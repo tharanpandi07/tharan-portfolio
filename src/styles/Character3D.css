@@ -1,0 +1,6 @@
+.c3d{position:relative;aspect-ratio:1104/1425;pointer-events:none}
+.c3d-canvas{position:absolute!important;inset:0;pointer-events:auto}
+.c3d-img{width:100%;height:100%;object-fit:contain;display:block}
+.c3d-float{animation:fl 5s ease-in-out infinite}
+.c3d-rim{position:absolute;inset:8% 0 0;background:radial-gradient(ellipse at 50% 45%,rgba(255,122,30,.45),transparent 62%);filter:blur(30px);z-index:-1}
+@keyframes fl{50%{transform:translateY(-10px)}}

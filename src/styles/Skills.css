@@ -1,0 +1,316 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap");
+
+.skills-section {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 6.5%;
+  color: #f8eeee;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(151, 65, 13, 0.28), transparent 42%),
+    radial-gradient(ellipse at 90% 82%, rgba(104, 43, 8, 0.25), transparent 38%),
+    #100a06;
+  font-family: "DM Sans", sans-serif;
+}
+
+.skills-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+}
+
+.skills-container {
+  position: relative;
+  z-index: 1;
+  width: min(1280px, 100%);
+  margin: 0 auto;
+}
+
+.skills-heading {
+  max-width: 700px;
+  margin-bottom: 54px;
+}
+
+.skills-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: #e7bea4;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.24em;
+}
+
+.skills-eyebrow span,
+.focus-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ff7f35;
+  box-shadow: 0 0 16px rgba(255, 127, 53, 0.9);
+}
+
+.skills-heading h2 {
+  margin: 0;
+  color: #fff7f5;
+  font-size: clamp(3.3rem, 8vw, 6.8rem);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.075em;
+}
+
+.skills-heading h2 span {
+  color: transparent;
+  -webkit-text-stroke: 1.5px #f1cfb9;
+}
+
+.skills-intro {
+  max-width: 510px;
+  margin: 24px 0 0;
+  color: #bca9aa;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.skills-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.75fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.skills-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.skill-card {
+  min-height: 225px;
+  padding: 25px;
+  border: 1px solid rgba(255, 228, 211, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(145deg, rgba(91, 43, 15, 0.48), rgba(28, 15, 9, 0.8));
+  transition: transform 260ms ease, border-color 260ms ease, background 260ms ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(255, 144, 77, 0.65);
+  background: linear-gradient(145deg, rgba(117, 53, 17, 0.58), rgba(28, 15, 9, 0.9));
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.skill-number {
+  color: #d79e7b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.skill-card-mark {
+  color: #ff8a46;
+  font-size: 22px;
+}
+
+.skill-card h3 {
+  margin: 0 0 9px;
+  color: #fff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.skill-card p {
+  min-height: 44px;
+  margin: 0 0 20px;
+  color: #bdaeb0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.skill-tag {
+  padding: 7px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  color: #f6dddd;
+  background: rgba(255, 255, 255, 0.045);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.skills-focus {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  padding: 30px;
+  border: 1px solid rgba(255, 143, 76, 0.38);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(190, 84, 23, 0.27), transparent 42%),
+    linear-gradient(155deg, #3a1c0b, #170d08 72%);
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.22);
+}
+
+.skills-focus-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #e5c8b6;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.skills-focus h3 {
+  margin: 35px 0 14px;
+  color: #fff8f6;
+  font-size: clamp(2.1rem, 4vw, 3.3rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+}
+
+.skills-focus h3 em {
+  color: #ff8a46;
+  font-family: "Playfair Display", serif;
+  font-weight: 600;
+}
+
+.focus-description {
+  margin: 0 0 30px;
+  color: #cfb8a4;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.skill-progress-list {
+  display: grid;
+  gap: 21px;
+}
+
+.skill-progress-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  color: #fff1f0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.skill-progress-label small {
+  color: #bda699;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.skill-progress-track {
+  height: 5px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.skill-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #a94a16, #ff9659);
+  box-shadow: 0 0 15px rgba(255, 127, 53, 0.55);
+}
+
+.skills-signature {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 32px;
+  color: #c9a38c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+@media (max-width: 900px) {
+  .skills-section {
+    padding: 85px 5%;
+  }
+
+  .skills-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .skills-focus {
+    min-height: 520px;
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-section {
+    padding: 72px 20px;
+  }
+
+  .skills-heading {
+    margin-bottom: 36px;
+  }
+
+  .skills-intro {
+    font-size: 13px;
+  }
+
+  .skills-groups {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-card {
+    min-height: auto;
+    padding: 22px;
+  }
+
+  .skill-card p {
+    min-height: 0;
+  }
+
+  .skills-focus {
+    min-height: 0;
+    padding: 24px;
+  }
+
+  .skills-focus h3 {
+    margin-top: 28px;
+  }
+
+  .skills-signature {
+    margin-top: 36px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card {
+    transition: none;
+  }
+}

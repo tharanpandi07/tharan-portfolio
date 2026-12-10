@@ -1,0 +1,49 @@
+/* =====================================================
+   ONE SHARED EMBER BACKGROUND FOR THE WHOLE PAGE
+   <PortfolioBackground fixed /> lives behind everything,
+   so every section is transparent and lets it show through.
+   Loaded last (see main.jsx) so these rules win.
+===================================================== */
+
+/* Only <html> may have a solid colour. If body or #root had one, it would
+   paint on top of the fixed ember layer (z-index -1) and hide the effects. */
+html {
+  background: #050505 !important;
+}
+
+body,
+#root {
+  background: transparent !important;
+}
+
+.hero,
+.about-section,
+.skills-section,
+.project-showcase,
+.education-section,
+.achievements-section,
+.contact-section,
+.portfolio-footer {
+  background: transparent !important;
+}
+
+/* old per-section backgrounds are not needed any more */
+.about-bg,
+.about-overlay,
+.project-noise,
+.skills-section::before {
+  display: none !important;
+}
+
+/* soft dark tint only at the very bottom so footer text stays readable */
+.portfolio-footer {
+  background: linear-gradient(to bottom, transparent, rgba(5, 0, 0, 0.55)) !important;
+  border-top: 1px solid rgba(255, 110, 30, 0.22);
+}
+
+/* big watermark words: keep them very faint */
+.education-bg-text,
+.contact-bg-text,
+.achievements-bg-text {
+  -webkit-text-stroke: 1px rgba(255, 140, 70, 0.05);
+}
