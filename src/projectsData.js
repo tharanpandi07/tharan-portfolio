@@ -14,7 +14,7 @@ const projects = [
   category: "Web Development",
   year: "2026",
   status: "completed",
-  image: "/projects/sparkle26-neon-tech-fest-poster-portrait.png",
+  image: "/projects/sparkle26-neon-tech-fest-poster-portrait.webp",
   tagline: "Full-stack registration and event management platform for a national level technical symposium.",
   overview:
     "A full-stack platform for SPARKLE'26. Participants can explore events, register, pay via UPI and get a QR ticket by email. It also covers payment approval, attendance check-in and a separate scorecard app for judges.",
@@ -47,7 +47,7 @@ const projects = [
   category: "Web Development",
   year: "2026",
   status: "completed",
-  image: "/projects/premium-sneaker-step-up-stand-out-portrait.png", 
+  image: "/projects/premium-sneaker-step-up-stand-out-portrait.webp", 
   tagline: "Move Different – a dark, streetwear-style sneaker store landing page.",
   overview:
     "A responsive sneaker brand website built with React and Vite. It has a cinematic dark theme, bold typography, an auto-sliding hero and a product lineup with a bag counter.",
@@ -72,7 +72,7 @@ const projects = [
   category: "Web Development",
   year: "2026",
   status: "completed",
-  image: "/projects/premium-coffee-shop-poster-portrait.png", // site screenshot podu
+  image: "/projects/premium-coffee-shop-poster-portrait.webp", // site screenshot podu
   tagline: "A little slower, a lot better – a cinematic coffee shop website.",
   overview:
     "A responsive café website built with React and Vite, with a background video hero, a filterable coffee menu, a gallery and a contact form.",
@@ -98,7 +98,7 @@ const projects = [
   category: "Web Development",
   year: "2026",
   status: "completed",
-  image: "/projects/smart-talent-show-management-banner-portrait.png", // repo screenshots folder la irundhu onnu eduthuko
+  image: "/projects/smart-talent-show-management-banner-portrait.webp", // repo screenshots folder la irundhu onnu eduthuko
   tagline: "A platform for students to showcase their talents, see their team and join events.",
   overview:
     "A full-stack student talent platform built for the IT department flow. Students log in, choose a talent, view their team, register for events and share their participation on a talent feed.",
@@ -124,7 +124,7 @@ const projects = [
   category: "Web Development",
   year: "2026",
   status: "completed", // backend innum pannala na "in-progress"
-  image: "/projects/luxury-car-rental-drive-your-dream-portrait.png", // site screenshot podu
+  image: "/projects/luxury-car-rental-drive-your-dream-portrait.webp", // site screenshot podu
   tagline: "A simple booking page for self-drive car rentals.",
   overview:
     "A React frontend for a self-drive car rental service. Users can view Hatchback, Sedan and SUV options with per-day pricing and submit a booking form that sends the details to an API.",
@@ -148,7 +148,7 @@ const projects = [
     category: "Web Application",
     year: "2026",
     status: "upcoming",
-    image: "/projects/blood-bank-management-system-poster-portrait.png",
+    image: "/projects/blood-bank-management-system-poster-portrait.webp",
     tagline: "Connecting blood donors, hospitals and patients faster.",
     overview:
       "A web application to manage donors, blood stock and requests for a blood bank. It will help hospitals find the right blood group quickly and help donors know when they are needed.",

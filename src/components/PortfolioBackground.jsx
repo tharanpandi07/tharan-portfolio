@@ -330,6 +330,13 @@ function EmberScene({ count, reducedMotion, pointer }) {
   );
   useEffect(() => invalidate(), [size, reducedMotion, invalidate]);
 
+  // phones: draw the background at 30 fps to leave room for scrolling
+  useEffect(() => {
+    if (reducedMotion || !matchMedia("(max-width: 600px)").matches) return;
+    const id = setInterval(invalidate, 33);
+    return () => clearInterval(id);
+  }, [reducedMotion, invalidate]);
+
   useFrame((_, delta) => {
     const dt = Math.min(Math.max(delta, 0), 0.05); // no jumps after tab switches
     uniforms.uViewport.value.set(size.width, size.height);
@@ -387,6 +394,27 @@ function EmberScene({ count, reducedMotion, pointer }) {
 /* ================================================================
    COMPONENT
 ================================================================ */
+
+// If WebGL is blocked or missing, skip the canvas and keep the CSS background.
+let webglOk;
+function hasWebGL() {
+  if (webglOk === undefined) {
+    const gl = document.createElement("canvas").getContext("webgl2");
+    webglOk = !!gl;
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  }
+  return webglOk;
+}
+
+class CanvasBoundary extends React.Component {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 function useMediaQuery(query) {
   const [matches, setMatches] = useState(
@@ -459,18 +487,22 @@ export default function PortfolioBackground({ fixed = false, children }) {
         className={`portfolio-bg${fixed ? " portfolio-bg--fixed" : ""}`}
         aria-hidden="true"
       >
+        {hasWebGL() && (
+        <CanvasBoundary>
         <Canvas
-          dpr={[1, mobile ? 1.25 : 1.5]}
-          frameloop={!visible ? "never" : reducedMotion ? "demand" : "always"}
-          gl={{ alpha: false, antialias: false, powerPreference: "high-performance" }}
+          dpr={mobile ? 0.8 : [1, 1.5]}
+          frameloop={!visible ? "never" : reducedMotion || mobile ? "demand" : "always"}
+          gl={{ alpha: false, antialias: false }}
           style={{ pointerEvents: "none" }}
         >
           <EmberScene
-            count={mobile ? 500 : 1100}
+            count={mobile ? 300 : 1100}
             reducedMotion={reducedMotion}
             pointer={pointer}
           />
         </Canvas>
+        </CanvasBoundary>
+        )}
       </div>
       {children}
     </>

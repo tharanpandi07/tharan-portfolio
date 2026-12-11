@@ -9,8 +9,12 @@ import Achievements from "./Achievements";
 import Contact from "./Contact";
 import Footer from "./Footer";
 import PortfolioBackground from "./PortfolioBackground";
+import useScrollFx from "../scrollFx";
+import "../styles/perf.css";
 
 export default function Home() {
+  useScrollFx();
+
   return (
     <>
     {/* EMBER BACKGROUND: one fixed layer behind the whole page */}
@@ -49,7 +53,7 @@ export default function Home() {
           <div className="character-aura"></div>
 
           <img
-            src="/character.png"
+            src="/character.webp"
             alt="Tharan"
             className="hero-character"
             draggable="false"

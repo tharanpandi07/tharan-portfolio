@@ -95,7 +95,7 @@ export default function About() {
               <div className="about-character-glow"></div>
 
               <img
-                src="/character1.png"
+                src="/character.webp"
                 alt="Tharan - Full Stack Developer"
                 className="about-character-img"
               />
